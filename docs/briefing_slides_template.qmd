@@ -1,0 +1,103 @@
+---
+title: "Where Is the Grid Actually Decarbonizing?"
+subtitle: "Briefing to the Director, Office of Grid Transition"
+author: "[Your Name]"
+date: today
+format:
+  revealjs:
+    theme: simple
+    transition: slide
+    slide-number: c/t
+    width: 1280
+    height: 720
+    footer: "[Your Name] • Office of Grid Transition"
+---
+
+## The Question
+
+> *"Where is the grid actually decarbonizing — and how confident are you in the answer?"*
+>
+> — Director, week 1
+
+The question hides two harder ones:
+
+1. *"Where"* — is geography the right cut?
+2. *"Actually"* — what are headlines getting wrong?
+
+---
+
+## The Answer
+
+::: {.r-fit-text}
+**CISO grid intensity continued falling in 2024,**
+
+**but the structural decline (~3%)**
+
+**is much smaller than the observed drop (~8%).**
+
+Hydro variability does most of the work.
+:::
+
+---
+
+## Evidence 1 — Trend
+
+![Hero chart: observed vs hydro-normalized intensity](figures/hero_chart.png){width=90%}
+
+---
+
+## Evidence 2 — The pivot
+
+::: {.columns}
+
+:::: {.column width="50%"}
+**Renewable growth (2024 vs 2023):** +12%
+
+**Demand growth:** +5%
+
+**Displacement share:** ~55%
+
+::::
+
+:::: {.column width="50%"}
+About half of new renewable MWh went to *displacing* fossil generation.
+
+The other half served *new demand* — record summer heat, AI/data-center load growth.
+::::
+
+:::
+
+---
+
+## Evidence 3 — Confidence
+
+| Assumption | Variant | Year-over-year Δ |
+|---|---|---:|
+| Hydro | Actual | -8% |
+| Hydro | Counterfactual (2-yr avg) | -3% |
+| BTM solar | Excluded | -3% |
+| BTM solar | CAISO +13% factor | -3% |
+| Upstream methane | Direct only | -3% |
+| Upstream methane | + 10% factor | -3% |
+
+**95% CI on structural Δ: -8% to +2%.** Includes zero.
+
+---
+
+## What we'd do next
+
+1. **Extend to all seven ISOs.** Adds 2 weeks; gives a national CI.
+2. **Add temperature normalization.** Adds 1 week; tightens the demand-decomposition.
+3. **Build a 5-year baseline.** Adds 3 weeks; lets us distinguish trend from weather.
+
+---
+
+## Thank you
+
+::: {.r-fit-text}
+Questions?
+:::
+
+::: {.aside}
+Full technical appendix at [USERNAME.github.io/grid-decarb-capstone](https://USERNAME.github.io/grid-decarb-capstone)
+:::

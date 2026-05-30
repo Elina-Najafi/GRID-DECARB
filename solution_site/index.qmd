@@ -1,0 +1,49 @@
+# Preface {.unnumbered}
+
+This is the reference solution book for the **"Where Is the Grid Actually Decarbonizing?"** capstone project.
+
+> **How to use this book.** Do not read this *first*. The whole project is designed around productive failure (Kapur, 2008) — wrestling with the problem before seeing a solution. This book exists so that *after* you have done your own version, you have a senior analyst's worked example to compare against. There is no single right answer; this is one defensible path.
+
+## Who this book is for
+
+- Students working through the capstone project, after they have made their own attempt at each phase
+- Future cohorts who want to see what the structure looks like
+- Instructors evaluating student work and looking for "what counts as a strong response"
+- Anyone curious what a real-feeling data analysis project looks like end-to-end
+
+## What you will find in each chapter
+
+Each phase chapter contains:
+
+1. The reference solution, fully worked out
+2. The **reasoning** behind each major decision, called out explicitly
+3. **Alternatives considered** sections — paths not taken and why
+4. **Common student mistakes** callouts — what tends to go wrong
+5. **References** to specific papers, blog posts, and textbooks for deeper reading
+
+## The project in one paragraph
+
+You play the role of a junior analyst at a fictional state Office of Grid Transition. The director gives you an open question: *"Where is the grid actually decarbonizing?"*. You scope it, find your own data, integrate it, analyze it iteratively, hit a forced pivot in Phase 4, build a defensible analysis with proper robustness checks, and ship a stakeholder-ready decision memo. The data is real. The integration headaches are real. The question is real.
+
+The full stakeholder brief is in the next chapter.
+
+## Repository layout
+
+```
+grid-decarb-capstone/
+├── README.md
+├── docs/                       # reference materials
+├── student/                    # challenge notebooks (where you work)
+├── solution/                   # solution notebooks (what this book renders)
+├── solution_site/              # this Quarto book's source
+├── deliverables/               # example final outputs
+├── scripts/                    # reproducible data-fetch and build scripts
+├── data/                       # gitignored
+└── styles/capstone.mplstyle    # matplotlib defaults
+```
+
+## Acknowledgments
+
+The project draws on real data published by the EIA, EPA, NOAA, and NREL. It is inspired by the way Carbon Brief and Our World in Data communicate grid analysis to lay audiences. The pedagogy is grounded in Kapur (2008) on productive failure, Minto (1987) on memo writing, and the capstone designs at Berkeley Data 100 and Harvard CS109.
+
+Full reference list is in the [References](references.qmd) chapter.

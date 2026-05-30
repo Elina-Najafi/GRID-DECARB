@@ -1,0 +1,9 @@
+---
+title: "Phase 5 — Causal & Robustness"
+---
+
+::: {.callout-note}
+This chapter embeds the Phase 5 solution notebook. The full source is at [`solution/phase5_causal_and_robustness_solution.ipynb`](https://github.com/USERNAME/grid-decarb-capstone/blob/main/solution/phase5_causal_and_robustness_solution.ipynb).
+:::
+
+{{< embed ../solution/phase5_causal_and_robustness_solution.ipynb >}}

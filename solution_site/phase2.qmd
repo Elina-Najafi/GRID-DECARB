@@ -1,0 +1,9 @@
+---
+title: "Phase 2 — Integration & SQL"
+---
+
+::: {.callout-note}
+This chapter embeds the Phase 2 solution notebook. The full source is at [`solution/phase2_integration_and_sql_solution.ipynb`](https://github.com/USERNAME/grid-decarb-capstone/blob/main/solution/phase2_integration_and_sql_solution.ipynb).
+:::
+
+{{< embed ../solution/phase2_integration_and_sql_solution.ipynb >}}

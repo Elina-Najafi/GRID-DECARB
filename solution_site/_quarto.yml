@@ -1,0 +1,52 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Where Is the Grid Actually Decarbonizing?"
+  subtitle: "A worked-example reference solution"
+  author: "Data Analysis Part 1 — Milestone 8"
+  date: today
+  search: true
+  repo-url: https://github.com/USERNAME/grid-decarb-capstone
+  repo-actions: [edit, issue]
+  sharing: [twitter, linkedin]
+  chapters:
+    - index.qmd
+    - part: "Project Brief"
+      chapters:
+        - brief.qmd
+    - part: "Phases"
+      chapters:
+        - phase0.qmd
+        - phase1.qmd
+        - phase2.qmd
+        - phase3.qmd
+        - phase4.qmd
+        - phase5.qmd
+        - phase6.qmd
+        - phase7.qmd
+    - part: "Reference"
+      chapters:
+        - references.qmd
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    code-fold: false
+    code-tools: true
+    code-copy: true
+    code-link: true
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    fig-cap-location: bottom
+    tbl-cap-location: top
+    callout-appearance: simple
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false

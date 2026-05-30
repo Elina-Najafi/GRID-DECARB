@@ -1,0 +1,9 @@
+---
+title: "Phase 4 — The Pivot"
+---
+
+::: {.callout-important}
+**Read this chapter only after attempting Phase 4 yourself.** The pivot is the central pedagogical event of the project. Spoiling it defeats the exercise.
+:::
+
+{{< embed ../solution/phase4_the_pivot_solution.ipynb >}}

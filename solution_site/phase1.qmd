@@ -1,0 +1,9 @@
+---
+title: "Phase 1 — Discovery & Acquisition"
+---
+
+::: {.callout-note}
+This chapter embeds the Phase 1 solution notebook. The full source is at [`solution/phase1_discovery_and_acquisition_solution.ipynb`](https://github.com/USERNAME/grid-decarb-capstone/blob/main/solution/phase1_discovery_and_acquisition_solution.ipynb).
+:::
+
+{{< embed ../solution/phase1_discovery_and_acquisition_solution.ipynb >}}

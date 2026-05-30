@@ -1,0 +1,5 @@
+---
+title: "References"
+---
+
+{{< include ../docs/06_references.md >}}

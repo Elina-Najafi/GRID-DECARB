@@ -1,0 +1,3 @@
+# The Project Brief
+
+{{< include ../docs/01_stakeholder_brief.md >}}

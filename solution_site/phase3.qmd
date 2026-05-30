@@ -1,0 +1,9 @@
+---
+title: "Phase 3 — First-Pass EDA"
+---
+
+::: {.callout-note}
+This chapter embeds the Phase 3 solution notebook. The full source is at [`solution/phase3_first_pass_eda_solution.ipynb`](https://github.com/USERNAME/grid-decarb-capstone/blob/main/solution/phase3_first_pass_eda_solution.ipynb).
+:::
+
+{{< embed ../solution/phase3_first_pass_eda_solution.ipynb >}}

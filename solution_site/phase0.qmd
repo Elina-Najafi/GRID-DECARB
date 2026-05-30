@@ -1,0 +1,9 @@
+---
+title: "Phase 0 — Kickoff & Scoping"
+---
+
+::: {.callout-note}
+This page embeds the Phase 0 solution notebook. The full source is at [`solution/phase0_kickoff_and_scoping_solution.ipynb`](https://github.com/USERNAME/grid-decarb-capstone/blob/main/solution/phase0_kickoff_and_scoping_solution.ipynb).
+:::
+
+{{< embed ../solution/phase0_kickoff_and_scoping_solution.ipynb >}}
