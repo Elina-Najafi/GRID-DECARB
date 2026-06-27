@@ -32,6 +32,13 @@ You will fill in much of this document yourself during Phase 1. The starter cont
 
 **License.** Public domain (U.S. federal data).
 
+**Phase 1 profiling (CISO 2023, pulled via API):**
+- Long-format API response: `period`, `respondent`, `fueltype`, `value`, `value-units` (megawatthours).
+- Full year: 70,042 rows = 8,761 UTC hours × 8 fuels (`COL`, `NG`, `NUC`, `OIL`, `OTH`, `SUN`, `WAT`, `WND`); zero duplicates on `(period, fueltype)`.
+- `period` parses as UTC-aware datetime; year boundary includes `2024-01-01 00:00 UTC`.
+- Pagination required: 5,000 rows per request (~15 pages for one BA-year).
+- Saved to `data/raw/eia930/CISO_2023.csv` via `scripts/download_data.py`.
+
 ---
 
 ## 2. EPA CAMPD / Continuous Emissions Monitoring System (CEMS)
@@ -62,6 +69,13 @@ You will fill in much of this document yourself during Phase 1. The starter cont
 - Heat input is in **mmBtu**, not MJ. CO2 mass is in **short tons**, not metric tonnes. Convert with `× 0.9072` if you need metric.
 
 **License.** Public domain (U.S. federal data).
+
+**Phase 1 profiling (CA 2023, bulk API download):**
+- Manifest JSON wraps file list in `{"items": [...]}` — not a bare array.
+- Downloaded file: `emissions-hourly-2023-ca.csv` (~440 MB); Title Case columns (`Facility ID`, `Unit ID`, `Date`, `Hour`, `CO2 Mass (short tons)`, `Gross Load (MW)`).
+- 2,137,368 unit-hour rows; 109 facilities; calendar year 2023-01-01 through 2023-12-31.
+- Grain: unit-hour; aggregate to plant-hour by summing CO₂ and load within `(Facility ID, Date, Hour)`.
+- Time is plant local standard time (not UTC); `Date` and `Hour` are separate columns.
 
 ---
 
@@ -110,6 +124,11 @@ You will fill in much of this document yourself during Phase 1. The starter cont
 
 **License.** Public domain (U.S. federal data).
 
+**Phase 1 profiling (2023 zip):**
+- Prior-year archives live at `.../archive/xls/eia860{year}.zip`; `.../xls/` alone returns HTTP 200 HTML for older years.
+- Requires `openpyxl` to read Excel; generator sheet `3_1_Generator_Y2023.xlsx`.
+- Plant Code is join key to geography; does not match EPA `Facility ID` without a crosswalk.
+
 ---
 
 ## Optional secondary sources
@@ -121,6 +140,10 @@ You may want one or more of these depending on your scope:
 - **EIA-861** — utility-level sales and customer counts (annual)
 - **FERC Form 714** — hourly demand for FERC-jurisdictional utilities, sometimes more reliable pre-2015 than EIA-930
 - **Climate Action Tracker** — international context if you want to compare U.S. to peers
+
+**EIA natural gas prices (Henry Hub, Phase 0/1 add-on):**
+- Series `RNGWHHD` is on endpoint `natural-gas/pri/fut/data/` (spot/futures), **not** `pri/sum`.
+- Units: `$/MMBTU`. Monthly frequency aligns to hourly grid data via forward-fill or monthly controls.
 
 ---
 
