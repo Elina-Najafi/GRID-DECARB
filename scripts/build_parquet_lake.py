@@ -100,7 +100,8 @@ def _read_cems_file(path: Path) -> pd.DataFrame:
     if path.suffix == ".parquet":
         df = pd.read_parquet(path)
     else:
-        df = pd.read_csv(path)
+        # low_memory=False avoids the mixed-type DtypeWarning on the wide CEMS CSV.
+        df = pd.read_csv(path, low_memory=False)
 
     # The 2023+ Parquet schema uses snake_case. The pre-2023 CSV uses Title Case.
     rename = {
@@ -127,7 +128,8 @@ def _read_cems_file(path: Path) -> pd.DataFrame:
 def _gather_cems_for_state_year(state: str, year: int) -> pd.DataFrame | None:
     """Find every CEMS file in data/raw/cems/ for this state-year and concat.
 
-    Handles three input layouts:
+    Handles several input layouts:
+      - Annual file (CAMPD bulk):   emissions-hourly-{Y}-{ST}.csv / .parquet
       - Quarterly Parquet (2023+):  emissions-hourly-{Y}-q{Q}-{ST}.parquet
       - Quarterly CSV (legacy):     emissions-hourly-{Y}-q{Q}-{ST}.csv
       - Annual CSV (older):         hourly-{state}-{year}.csv (your own naming)
@@ -137,6 +139,8 @@ def _gather_cems_for_state_year(state: str, year: int) -> pd.DataFrame | None:
         return None
 
     patterns = [
+        f"emissions-hourly-{year}-{state.lower()}.parquet",
+        f"emissions-hourly-{year}-{state.lower()}.csv",
         f"emissions-hourly-{year}-q*-{state.lower()}.parquet",
         f"emissions-hourly-{year}-q*-{state.lower()}.csv",
         f"hourly-{state.lower()}-{year}.parquet",

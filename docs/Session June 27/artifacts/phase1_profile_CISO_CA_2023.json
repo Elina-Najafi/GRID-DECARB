@@ -1,0 +1,60 @@
+{
+  "scope": {
+    "ba": "CISO",
+    "state": "CA",
+    "year": 2023
+  },
+  "eia930": {
+    "source": "EIA-930",
+    "path": "F:\\Python Tutorials\\Data analysis part 1\\Class\\grid-decarb-capstone\\data\\raw\\eia930\\CISO_2023.csv",
+    "rows_long": 70042,
+    "hours_wide": 8761,
+    "expected_hours": 8760,
+    "coverage_pct": 100.01,
+    "date_min": "2023-01-01 00:00:00+00:00",
+    "date_max": "2024-01-01 00:00:00+00:00",
+    "fuel_types": [
+      "COL",
+      "NG",
+      "NUC",
+      "OIL",
+      "OTH",
+      "SUN",
+      "WAT",
+      "WND"
+    ],
+    "duplicates_long": 0,
+    "timezone": "UTC (period column)"
+  },
+  "cems": {
+    "source": "EPA CEMS",
+    "paths": [
+      "F:\\Python Tutorials\\Data analysis part 1\\Class\\grid-decarb-capstone\\data\\raw\\cems\\emissions-hourly-2023-ca.csv"
+    ],
+    "probe_rows": 50000,
+    "columns_sample": [
+      "State",
+      "Facility Name",
+      "Facility ID",
+      "Unit ID",
+      "Associated Stacks",
+      "Date",
+      "Hour",
+      "Operating Time",
+      "Gross Load (MW)",
+      "Steam Load (1000 lb/hr)",
+      "SO2 Mass (lbs)",
+      "SO2 Mass Measure Indicator",
+      "SO2 Rate (lbs/mmBtu)",
+      "SO2 Rate Measure Indicator",
+      "CO2 Mass (short tons)"
+    ],
+    "facility_col": "Facility ID",
+    "hour_col": "Hour",
+    "hour_convention": "0-23 hour-beginning",
+    "co2_col": "CO2 Mass (short tons)",
+    "unit_of_observation": "unit-hour (aggregate to plant-hour in Phase 2)",
+    "timezone": "CA Local Standard Time (no DST) \u2014 convert in Phase 2",
+    "file_size_mb": 439.7
+  }
+}
