@@ -6,6 +6,29 @@ A real-world, multi-phase data analysis capstone built around U.S. electricity g
 
 ---
 
+## Findings (this analysis — CISO, 2023 → 2024)
+
+Scope: California ISO (CISO), calendar years 2023 and 2024, EIA-930 generation joined to EPA CEMS emissions.
+
+- **Carbon intensity fell ~18% (191 → 158 kg CO₂/MWh)**, and the decline is *structural* — it survives hydro normalization (−16.4% with hydro held at its two-year average).
+- **But demand grew ~3.6%, so only ~37% of new renewable generation displaced fossil fuel** — absolute CO₂ fell only ~10%. The grid is cleaner per MWh faster than it is cutting total emissions.
+- **Direction is robust; magnitude is uncertain.** The year-over-year change stays negative under every bootstrap block length, but the interval widens to include zero at monthly-or-longer blocks — two years cannot separate trend from weather.
+
+Full story: [`deliverables/decision_memo.md`](deliverables/decision_memo.md) (one-page BLUF), the [briefing slides](deliverables/briefing_slides.qmd), the [pushback responses](deliverables/response_to_pushback.md), and the phase notebooks in [`student/`](student/).
+
+### Reproduce the analysis
+
+```bash
+uv sync                                      # environment
+cp .env.example .env                         # add EIA_API_KEY + EPA_CAMD_API_KEY
+python scripts/download_data.py              # raw EIA-930 + CEMS (2023, 2024)
+python scripts/build_parquet_lake.py         # raw -> Parquet lake + DuckDB views
+python scripts/build_joined_hourly.py        # headline data/processed/joined_hourly.parquet
+# then run student/phase2 ... phase7 notebooks in order
+```
+
+---
+
 ## What this project is
 
 This is **not** a tutorial. It is a guided imitation of a real consulting engagement. You will:

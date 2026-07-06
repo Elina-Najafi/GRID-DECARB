@@ -17,12 +17,13 @@ CISO's average carbon intensity fell a real, structural **~18% in 2024 (191 → 
 
 2. **Renewables grew fast, but demand ate most of the gain.** Solar generation rose +20% and wind +22% (renewables +9.6 TWh), yet fossil generation fell only −3.5 TWh. The **displacement share is ~37%** — the other ~63% of new clean energy served rising demand rather than pushing out gas.
 
-3. **The direction is certain; the magnitude is not.** A block bootstrap that respects hourly serial correlation puts the year-over-year change at −33 kg/MWh with a 95% CI of roughly [−7, −65] (−3% to −34%). Every draw is negative, so "the grid got cleaner" is safe — but "3%" and "30%" are both inside the interval.
+3. **The direction is robust; the magnitude is not.** The year-over-year point estimate is ~−33 kg/MWh and stays negative under every bootstrap block length I tried. Its *precision*, however, depends on the assumed persistence: weekly blocks give a 95% CI of about [−7, −65], but monthly-or-longer blocks widen it to include zero. With only two years I cannot resolve annual-scale persistence, so I claim direction, not statistical significance.
 
 ## Caveats
 
-- Only two years of data, so we are partly comparing a wet-hydro year (2023) to a hot, high-demand year (2024).
-- Behind-the-meter rooftop solar (~10–15% of CA consumption per CAISO) is invisible to EIA-930, so the true renewable contribution is understated.
+- Only two years of data, so we are partly comparing a wet-hydro year (2023) to a hot, high-demand year (2024); this is the dominant uncertainty and the reason the confidence interval is wide.
+- Behind-the-meter rooftop solar (~13% of CA consumption per CAISO) is invisible to EIA-930. This bias runs *in favor of renewables* — including it would lower intensity and raise displacement — so the true renewable contribution is likely larger than reported, and it largely cancels in the year-over-year comparison.
+- "Displacement share ~37%" is an energy-accounting figure (fossil MWh pushed out), not a capacity claim: the gas fleet still provides ramping, reserves, and reactive power and cannot be retired proportionally.
 - Emissions are production-based and use a CA-plants-≈-CISO state proxy; a few CA plants belong to other balancing authorities.
 
 ## What I would do with more time
@@ -33,7 +34,7 @@ CISO's average carbon intensity fell a real, structural **~18% in 2024 (191 → 
 
 ## Reproducibility
 
-Repo `Elina-Najafi/GRID-DECARB`, branch `phase-6-communication`. Rebuild end-to-end: `scripts/download_data.py` → `scripts/build_parquet_lake.py` → `scripts/build_joined_hourly.py`. Analysis in `student/phase2`–`phase6` notebooks; assumptions in `docs/integration_log.md`.
+Repo `Elina-Najafi/GRID-DECARB`, release `v1.0`. Rebuild end-to-end: `scripts/download_data.py` → `scripts/build_parquet_lake.py` → `scripts/build_joined_hourly.py`. Analysis in `student/phase2`–`phase7` notebooks; assumptions in `docs/integration_log.md`; pushback responses in `deliverables/response_to_pushback.md`.
 
 ## Footnotes
 
