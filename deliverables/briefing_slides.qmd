@@ -1,0 +1,103 @@
+---
+title: "Is the CISO Grid Actually Decarbonizing?"
+subtitle: "Briefing to the Director, Office of Grid Transition"
+author: "Analyst"
+date: today
+format:
+  revealjs:
+    theme: simple
+    transition: slide
+    slide-number: c/t
+    width: 1280
+    height: 720
+    footer: "Office of Grid Transition • CISO 2023–2024"
+---
+
+## The Question
+
+> *"Is the grid actually getting cleaner — and how confident are you in the answer?"*
+>
+> — Director, week 1
+
+The question hides two harder ones:
+
+1. *"Actually"* — what are the per-MWh headlines missing?
+2. *"How confident"* — is one year of change a trend, or weather?
+
+---
+
+## The Answer
+
+::: {.r-fit-text}
+**CISO carbon intensity fell ~18% in 2024 (191 → 158 kg CO₂/MWh).**
+
+**The decline is structural — it survives hydro normalization.**
+
+**But demand grew, so only ~37% of new renewables displaced fossil fuel.**
+:::
+
+Absolute CO₂ fell only ~10%. Cleaner per MWh; emissions falling more slowly.
+
+---
+
+## Evidence 1 — Trend
+
+![Observed monthly intensity with annual observed and hydro-normalized means](figures/hero_chart.png){width=88%}
+
+---
+
+## Evidence 2 — The pivot
+
+::: {.columns}
+
+:::: {.column width="50%"}
+**Renewable growth (2024 vs 2023):** +12% (+9.6 TWh)
+
+**Demand growth:** +3.6% (+6.7 TWh)
+
+**Fossil generation:** −3.5 TWh
+
+**Displacement share: ~37%**
+::::
+
+:::: {.column width="50%"}
+Only about a third of new renewable MWh *displaced* fossil generation.
+
+The rest served *new demand* — record summer heat and load growth — so gas fell only modestly.
+::::
+
+:::
+
+---
+
+## Evidence 3 — Confidence
+
+| Assumption | Variant | Year-over-year Δ |
+|---|---|---:|
+| Base | Observed (CEMS / EIA total) | −17.6% |
+| Hydro | Counterfactual (2-yr avg) | −16.4% |
+| BTM solar | +13% to denominator | −17.6% |
+| Upstream methane | +10% factor | −17.6% |
+
+**95% CI on the year-over-year change: −3% to −34% (excludes zero).**
+Direction certain; magnitude uncertain. Only hydro moves the relative headline — and only by ~1 point.
+
+---
+
+## What we'd do next
+
+1. **Build a 2018–2022 baseline.** ~2–3 days via the existing pipeline; separates structural trend from single-year weather (the dominant uncertainty).
+2. **Add temperature normalization.** ~1 day using the NOAA data profiled in Phase 1; sharpens the demand decomposition.
+3. **EIA-860 ↔ CEMS crosswalk.** ~1 day; replaces the CA-≈-CISO state proxy with true footprint emissions.
+
+---
+
+## Thank you
+
+::: {.r-fit-text}
+Questions?
+:::
+
+::: {.aside}
+Data: EIA-930 + EPA CEMS, 2023–2024. Reproducible via `scripts/build_parquet_lake.py` → `build_joined_hourly.py`. Full method in `docs/integration_log.md`.
+:::
