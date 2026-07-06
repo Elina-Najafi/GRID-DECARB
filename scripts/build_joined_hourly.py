@@ -49,11 +49,32 @@ FUEL_COLS = ["COL", "NG", "NUC", "OIL", "OTH", "SUN", "WAT", "WND"]
 
 
 def _eia_columns(con: duckdb.DuckDBPyConnection) -> list[str]:
+    """Return the column names of the ``eia930_hourly`` view.
+
+    Used to detect which fuel columns are actually present so the join is robust
+    to BA-years that are missing a fuel (e.g. no coal).
+    """
     cols = con.sql("DESCRIBE eia930_hourly").df()["column_name"].tolist()
     return cols
 
 
 def build_joined(bas: list[str], states: list[str]) -> Path:
+    """Build ``joined_hourly.parquet`` and return its path.
+
+    Aggregates CEMS plant-hours to a BA-hour, LEFT JOINs them onto the (deduped)
+    EIA-930 BA-hour generation, computes average carbon intensity at join time,
+    writes the result to ``data/processed/joined_hourly.parquet``, and prints a
+    validation summary (row count, time span, null-intensity count, mean CI).
+
+    Args:
+        bas: Balancing-authority codes to keep (first is the primary BA the CEMS
+            rollup is attributed to).
+        states: State codes whose CEMS emissions form the BA footprint when a BA
+            is not present in ``BA_STATE_FOOTPRINT``.
+
+    Raises:
+        FileNotFoundError: if the DuckDB lake has not been built yet.
+    """
     db_path = PROC / "lake.duckdb"
     if not db_path.exists():
         raise FileNotFoundError(
@@ -149,6 +170,7 @@ def build_joined(bas: list[str], states: list[str]) -> Path:
 
 
 def main() -> None:
+    """Parse CLI arguments and build the joined hourly table."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--bas", nargs="+", default=["CISO"])
     p.add_argument("--states", nargs="+", default=["CA"])

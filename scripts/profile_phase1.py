@@ -25,6 +25,12 @@ ARTIFACTS = ROOT / "docs" / "Session June 27" / "artifacts"
 
 
 def _profile_eia930(ba: str, year: int) -> dict:
+    """Profile the raw EIA-930 CSV for one BA-year.
+
+    Returns a dict of coverage and schema facts (row counts, hour coverage vs.
+    expected, date span, fuel types, duplicate count). If the file is missing,
+    returns a dict with an ``"error"`` key instead.
+    """
     path = RAW / "eia930" / f"{ba}_{year}.csv"
     if not path.exists():
         return {"source": "EIA-930", "error": f"missing {path.name}"}
@@ -52,6 +58,13 @@ def _profile_eia930(ba: str, year: int) -> dict:
 
 
 def _profile_cems(state: str, year: int, probe_rows: int = 50_000) -> dict:
+    """Profile the raw CEMS hourly file for one state-year.
+
+    Probes the largest matching CEMS file (reads only ``probe_rows`` for CSVs)
+    and returns a dict describing its columns, the facility/hour/CO2 column
+    names, the detected hour convention, timezone note, and file size. If no
+    file matches, returns a dict with an ``"error"`` key instead.
+    """
     cems_dir = RAW / "cems"
     candidates = [
         p for p in cems_dir.glob("*")
@@ -93,6 +106,7 @@ def _profile_cems(state: str, year: int, probe_rows: int = 50_000) -> dict:
 
 
 def main() -> None:
+    """Parse CLI arguments, profile both sources, and write the JSON report."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--year", type=int, required=True)
     p.add_argument("--ba", default="CISO")

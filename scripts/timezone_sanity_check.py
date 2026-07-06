@@ -30,6 +30,23 @@ ARTIFACTS = ROOT / "docs" / "Session June 27" / "artifacts"
 
 
 def run(ba: str, state: str, day: str) -> Path:
+    """Generate the timezone sanity-check chart and return its path.
+
+    Picks the highest-output fossil plant in ``state`` for the year of ``day``,
+    overlays that plant's CEMS gross load against the BA's EIA-930 natural-gas
+    generation for the given UTC day, and saves the figure to
+    ``artifacts/timezone_sanity_check.png``. Aligned peaks indicate the CEMS
+    LST->UTC conversion is correct.
+
+    Args:
+        ba: Balancing-authority code for the EIA-930 series (e.g. ``"CISO"``).
+        state: Two-letter state code for the CEMS plant (e.g. ``"CA"``).
+        day: UTC day to inspect, formatted ``"YYYY-MM-DD"``.
+
+    Raises:
+        FileNotFoundError: if the DuckDB lake has not been built yet.
+        RuntimeError: if no plants are found or the day slice is empty.
+    """
     db_path = PROC / "lake.duckdb"
     if not db_path.exists():
         raise FileNotFoundError(
@@ -123,6 +140,7 @@ def run(ba: str, state: str, day: str) -> Path:
 
 
 def main() -> None:
+    """Parse CLI arguments and generate the timezone sanity-check chart."""
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ba", default="CISO")
     p.add_argument("--state", default="CA")
